@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patibandla Jaswanth | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+  --bg1:#020617;
+  --bg2:#0f172a;
+  --card:rgba(255,255,255,0.06);
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --accent:#38bdf8;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Outfit',sans-serif;
+  background:radial-gradient(circle at top,var(--bg2),var(--bg1));
+  color:var(--text);
+}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  width:92%;
+  max-width:1150px;
+  padding:14px 30px;
+  background:rgba(2,6,23,0.8);
+  backdrop-filter:blur(12px);
+  border-radius:50px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  z-index:1000;
+}
+
+.nav-name{
+  font-weight:700;
+  color:var(--accent);
+}
+
+.nav-links{
+  list-style:none;
+  display:flex;
+  gap:22px;
+}
+
+.nav-links a{
+  color:var(--text);
+  text-decoration:none;
+  position:relative;
+}
+
+.nav-links a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-5px;
+  width:0;
+  height:2px;
+  background:var(--accent);
+  transition:0.3s;
+}
+.nav-links a:hover::after{width:100%;}
+
+.hire-btn{
+  padding:8px 18px;
+  border-radius:20px;
+  background:linear-gradient(135deg,#38bdf8,#818cf8);
+  color:#020617 !important;
+  font-weight:700;
+}
+
+/* HERO */
+header{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:140px 60px;
+}
+
+.hero{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  max-width:1100px;
+  width:100%;
+  gap:60px;
+}
+
+.hero-text{
+  flex:1;
+  animation:slideLeft 1.2s ease forwards;
+}
+
+.hero-text h1{
+  font-size:3.2rem;
+  color:var(--accent);
+}
+
+.hero-text p{
+  color:var(--muted);
+  margin:6px 0;
+}
+
+.hero-links{
+  margin-top:14px;
+}
+
+.hero-links a{
+  color:var(--accent);
+  margin-right:14px;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.resume-btn{
+  display:inline-block;
+  margin-top:20px;
+  padding:14px 30px;
+  border-radius:30px;
+  background:linear-gradient(135deg,#38bdf8,#818cf8);
+  color:#020617;
+  font-weight:800;
+  text-decoration:none;
+}
+
+/* PHOTO */
+.hero-img{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  animation:slideRight 1.2s ease forwards;
+}
+
+.hero-img img{
+  width:280px;
+  height:280px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid var(--accent);
+  box-shadow:0 0 50px rgba(56,189,248,0.45);
+  animation:float 4s ease-in-out infinite;
+}
+
+/* SECTIONS */
+section{
+  max-width:1000px;
+  margin:70px auto;
+  padding:40px;
+  background:var(--card);
+  border-radius:20px;
+  opacity:0;
+  transform:translateY(40px);
+  transition:1s;
+}
+section.show{opacity:1;transform:translateY(0);}
+
+h2{
+  color:var(--accent);
+  margin-bottom:20px;
+}
+
+.card{
+  background:rgba(255,255,255,0.05);
+  padding:18px;
+  border-radius:14px;
+  margin-bottom:15px;
+  transition:.3s;
+}
+.card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 0 25px rgba(56,189,248,0.3);
+}
+
+/* SKILLS */
+.skills{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:20px;
+  text-align:center;
+}
+
+.skill{
+  background:rgba(255,255,255,0.05);
+  padding:20px;
+  border-radius:15px;
+  transition:0.3s;
+}
+
+.skill i{
+  font-size:40px;
+  color:var(--accent);
+  margin-bottom:10px;
+}
+
+.skill:hover{
+  transform:translateY(-8px) scale(1.05);
+  box-shadow:0 0 30px rgba(56,189,248,0.4);
+}
+
+/* CONTACT */
+.contact-form{
+  display:grid;
+  gap:18px;
+}
+
+.contact-form input,
+.contact-form textarea{
+  padding:14px;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.1);
+  background:rgba(255,255,255,0.05);
+  color:white;
+}
+
+.contact-form button{
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  background:var(--accent);
+  font-weight:700;
+  cursor:pointer;
+}
+
+/* FLOATING WHATSAPP BUTTON */
+.whatsapp-float{
+  position:fixed;
+  bottom:30px;
+  right:30px;
+  width:60px;
+  height:60px;
+  background:#25d366;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 5px 20px rgba(37,211,102,0.5);
+  z-index:1000;
+  animation:pulse 2s infinite;
+}
+
+.whatsapp-float i{
+  font-size:30px;
+  color:white;
+}
+
+.whatsapp-float:hover{
+  transform:scale(1.1);
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(37,211,102,0.7);}
+  70%{box-shadow:0 0 0 15px rgba(37,211,102,0);}
+  100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+}
+
+.whatsapp-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  background:#25d366 !important;
+}
+
+.action-buttons{
+  margin-top:30px;
+  display:flex;
+  justify-content:center;
+  gap:20px;
+}
+
+.action-buttons a{
+  padding:14px 26px;
+  border-radius:30px;
+  background:linear-gradient(135deg,#38bdf8,#818cf8);
+  color:#020617;
+  text-decoration:none;
+  font-weight:700;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+}
+
+/* ANIMATIONS */
+@keyframes slideLeft{
+  from{opacity:0;transform:translateX(-60px);}
+  to{opacity:1;}
+}
+@keyframes slideRight{
+  from{opacity:0;transform:translateX(60px);}
+  to{opacity:1;}
+}
+@keyframes float{
+  0%{transform:translateY(0);}
+  50%{transform:translateY(-10px);}
+  100%{transform:translateY(0);}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  header{padding:120px 20px;}
+  .hero{flex-direction:column-reverse;text-align:center;}
+  .navbar{flex-direction:column;gap:10px;}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+  <div class="nav-name">Patibandla Jaswanth</div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#objective">Objective</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#hire" class="hire-btn">Hire Me</a></li>
+  </ul>
+</nav>
+
+<header id="home">
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Patibandla Jaswanth</h1>
+      <p>Information Technology Student</p>
+      <p>Phone: 9381067582</p>
+      <p>Email: jaswanthpatibandla35@gmail.com</p>
+<p>Address: 1-III, East Polinenipalem(vil), Nellore district</p>
+
+      <div class="hero-links">
+        <a href="https://github.com/jaswanthpatibandla-35" target="_blank">GitHub</a>
+        <a href="https://www.linkedin.com/in/jaswanth-patibandla-bb5221321?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank">LinkedIn</a>
+      </div>
+
+      <a href="RESUME.pdf" download class="resume-btn">Download Resume</a>
+    </div>
+
+    <div class="hero-img">
+      <img src="myphoto.jpeg" alt="Patibandla Jaswanth">
+    </div>
+  </div>
+</header>
+
+<section id="objective">
+  <h2>Career Objective</h2>
+  <p>
+    Motivated 2nd-year B.Tech Information Technology student at GMR Institute of Technology, eager to apply my technical knowledge and organizational skills to contribute effectively to your team. Known for focus, dedication, and a strong work ethic.
+  </p>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="card"><b>B.Tech – Information Technology</b><br>GMR Institute of Technology<br>Currently pursuing 2nd Year<br>9.05 CGPA till date<br>2024 - 2028</div>
+  <div class="card"><b>Intermediate (MPC)</b><br>Sri Viveka Junior College, Kandukuru<br>2022 - 2024<br>Score: 963 Marks</div>
+  <div class="card"><b>Secondary School Certificate (SSC)</b><br>A.P. Model School, Chundi<br>2017 - 2022<br>Percentage: 85%</div>
+</section>
+
+<section id="skills">
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <div class="skill"><i class="fab fa-c"></i><p>C Programming</p></div>
+    <div class="skill"><i class="fab fa-java"></i><p>Java (OOP)</p></div>
+    <div class="skill"><i class="fas fa-database"></i><p>SQL (DBMS)</p></div>
+    <div class="skill"><i class="fab fa-python"></i><p>Python</p></div>
+  </div>
+</section>
+
+<section id="certifications">
+  <h2>Certifications</h2>
+  <div class="card">Java & Spring Boot Essentials: Hands-On Projects with Git – L&T EduTech</div>
+  <div class="card">Operating System Fundamentals – NPTEL</div>
+  <div class="card">Getting Started with AI on Jetson Nano – NVIDIA</div>
+  <div class="card">Modernizing Python Applications: Migrating to Python 3.x – Infosys Springboard</div>
+  <div class="card">Introduction to Cyber Security – Infosys Springboard</div>
+  <div class="card">Generative AI for Beginners – Simplilearn</div>
+</section>
+
+<section id="hire">
+  <h2>Contact / Hire Me</h2>
+  <form class="contact-form">
+    <input type="text" placeholder="Full Name">
+    <input type="email" placeholder="Email Address">
+    <textarea placeholder="Write Your Message"></textarea>
+    <button>Send Message</button>
+  </form>
+
+  <div class="action-buttons">
+    <a href="#">LinkedIn</a>
+    <a href="resume.pdf" download>Download Resume</a>
+    <a href="https://wa.me/919381067582?text=Hi%20Jaswanth,%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect!" target="_blank" class="whatsapp-btn">
+      <i class="fab fa-whatsapp"></i> Message on WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- Floating WhatsApp Button -->
+<a href="https://wa.me/919381067582?text=Hi%20Jaswanth,%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect!" target="_blank" class="whatsapp-float">
+  <i class="fab fa-whatsapp"></i>
+</a>
+
+<footer>© 2026 Patibandla Jaswanth</footer>
+
+<script>
+const sections=document.querySelectorAll("section");
+const obs=new IntersectionObserver(e=>{
+  e.forEach(i=>{
+    if(i.isIntersecting) i.target.classList.add("show");
+  });
+},{threshold:0.15});
+sections.forEach(s=>obs.observe(s));
+</script>
+
+</body>
+</html>
